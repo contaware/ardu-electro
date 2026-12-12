@@ -1,0 +1,46 @@
+Electret MIC
+------------
+
+rDS = 40k (depends on the MIC make)
+Rout = rDS || R1 = 40k || 4.7k = 4.2k 
+
+
+MIC preamp (common-emitter with collector-feedback)
+---------------------------------------------------
+
+VCC=5V, β=529, R2=820k and R3=2.2k
+VT=26mV and VBE=0.7V
+RL = 10k (10k of volume potentiometer, we neglect LM386's 50k input 
+         impedance)
+
+BIAS
+IC = β * (VCC - 0.7) / (R2 + β*R3) = 1.15mA
+VCE = VCC - IC*R3 = 2.47V
+
+SMALL SIG (hybrid-π model)
+gm = IC / VT = 44mS
+rπ = β / gm = 12k
+Av = -gm * (R3 || RL) = -44mS * 1.8k = -79.2
+Rin = (R2 / (1 - Av)) || rπ = 10.2k || 12k = 5.5k
+Rout = R3 = 2.2k
+
+C1 high-pass cutoff calculated with MIC output impedance in series with 
+preamp input impedance:
+f_C1 = 1 / (2π * (4.2k + 5.5k) * 220nF) = 75Hz
+
+C2 high-pass cutoff calculated with preamp output impedance in series 
+with volume potentiometer:
+f_C2 = 1 / (2π * (2.2k + 10k) * 220nF) = 59Hz
+
+
+Motorboating prevention (low-pass supply filter)
+------------------------------------------------
+
+f_cutoff = 1 / (2π * 100Ω * 100uF) = 15.9Hz
+
+
+Zobel network (C3 and R4)
+-------------------------
+
+Prevents LM386 from oscillating by providing a high frequency load R4 
+(at high frequency the speaker inductance acts as an open-circuit).
