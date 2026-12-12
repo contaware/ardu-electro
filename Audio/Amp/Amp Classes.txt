@@ -1,0 +1,31 @@
+Class A
+-------
+
+The output transistor conducts across the full cycle and is biased in 
+BJT active region or MOSFET saturation region. Best quality but not 
+energy efficient.
+
+
+Class B
+-------
+
+Complementary push-pull transistors, each conducting for half a cycle.
+Suffers from crossover distortion near zero crossings where neither 
+transistor conducts cleanly. It is more efficient than Class A, but the 
+quality is not as good. 
+
+
+Class AB
+--------
+
+Complementary push-pull transistors lightly forward-biased so that both 
+conduct slightly around the zero crossing. It has better quality 
+compared to Class B.
+
+
+Class D
+-------
+
+Switching PWM MOSFETs rapidly toggling at hundreds of kHz or MHz. 
+High efficiency and minimal heat, but quality is usually not as good as 
+Class A or AB.
