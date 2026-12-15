@@ -33,14 +33,21 @@ with volume potentiometer:
 f_C2 = 1 / (2π * (2.2k + 10k) * 220nF) = 59Hz
 
 
-Motorboating prevention (low-pass supply filter)
-------------------------------------------------
+Motorboating prevention (R5 + C8 low-pass supply filter)
+--------------------------------------------------------
 
-f_cutoff = 1 / (2π * 100Ω * 100uF) = 15.9Hz
+f_cutoff = 1 / (2π * 100Ω * 100μF) = 15.9Hz
 
 
-Zobel network (C3 and R4)
--------------------------
+LM386 amp
+---------
 
+C4 high-pass cutoff calculated with amp output impedance (not specified 
+in datasheet, usually estimated around 0.5Ω) in series with a 8Ω speaker:
+f_C4 = 1 / (2π * (0.5Ω + 8Ω) * 470μF) = 40Hz
+or if using 32Ω headphones + 100Ω safety resistors:
+f_C4 = 1 / (2π * (0.5Ω + 132Ω||132Ω) * 470μF) = 5Hz
+
+Zobel network (C3 and R4):
 Prevents LM386 from oscillating by providing a high frequency load R4 
 (at high frequency the speaker inductance acts as an open-circuit).
